@@ -30,11 +30,13 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
         "proyecto-reserva-ii.html": { title: "La Reserva Cardales", folder: "Casa Reserva II", image: "images/proyectos/Casa Reserva II/Sbarbatti Cardales 009.webp" },
         "proyecto-abril-club-de-campo.html": { title: "Abril Club de Campo", folder: "Casa Abril Club De Campo", image: "images/proyectos/Casa Abril Club De Campo/abp2.jpg" },
         "proyecto-ayres-plaza-moderna.html": { title: "Ayres Plaza", folder: "Casa Ayres Plaza Moderna 315" },
+        "proyecto-ayres-del-pilar.html": { title: "Ayres del Pilar", folder: "Casa Ayres del Pilar" },
         "proyecto-chateau-pilar-moderna.html": { title: "Chateau Pilar", folder: "Casa Chateau Pilar Moderna", image: "images/proyectos/Casa Chateau Pilar Moderna/RENDER1.jpeg" },
         "proyecto-greenville-moderna-330.html": { title: "Greenville Hudson", folder: "Casa Greenville Moderna 330" },
         "proyecto-greenville-moderna-350.html": { title: "Greenville Hudson", folder: "Casa Greenville Moderna 350" },
         "proyecto-greenville-francesa.html": { title: "Greenville Hudson", folder: "Casa Greenville Francesa" },
         "proyecto-reserva-moderna-900.html": { title: "La Reserva Cardales", folder: "Casa Reserva Moderna 900" },
+        "proyecto-reserva-cardales-400.html": { title: "La Reserva Cardales", folder: "Casa Reserva Cardales 400" },
         "proyecto-los-quinchos.html": { title: "Los Quinchos", folder: "Casa Los Quinchos" },
         "proyecto-nordelta-castores.html": { title: "Nordelta Castores", folder: "Casa Nordelta Castores" },
         "emprendimiento-boulevard-del-sol.html": { title: "Boulevard del Sol", image: "images/Emprendimientos/Boulevard del Sol/b1.webp" },
@@ -48,6 +50,39 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
     const footerTarget = document.querySelector("[data-arqcons-footer]");
     if (headerTarget) headerTarget.outerHTML = header;
     if (footerTarget) footerTarget.outerHTML = footer;
+
+    const projectFacts = {
+        "proyecto-abril-club-de-campo.html": ["485 m²", "Neoclásico francés", "2004", "Obra finalizada"],
+        "proyecto-ayres-del-pilar.html": ["XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX"],
+        "proyecto-ayres-plaza-moderna.html": ["315 m²", "Moderna", "XXXXXX", "XXXXXX"],
+        "proyecto-chateau-pilar-moderna.html": ["500 m²", "Moderna", "XXXXXX", "XXXXXX"],
+        "proyecto-estancias-del-pilar.html": ["415 m²", "Clásica italiana", "XXXXXX", "XXXXXX"],
+        "proyecto-greenville-francesa.html": ["300 m²", "Francés clásico", "XXXXXX", "XXXXXX"],
+        "proyecto-greenville-moderna-330.html": ["330 m²", "Moderna", "XXXXXX", "XXXXXX"],
+        "proyecto-greenville-moderna-350.html": ["350 m²", "Moderna", "XXXXXX", "XXXXXX"],
+        "proyecto-los-quinchos.html": ["300 m²", "Residencial", "XXXXXX", "XXXXXX"],
+        "proyecto-nordelta-castores.html": ["1.200 m²", "Palacio francés", "XXXXXX", "XXXXXX"],
+        "proyecto-puertos-del-lago.html": ["700 m²", "Clásica francesa", "2024", "Obra finalizada"],
+        "proyecto-reserva-cardales-400.html": ["XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX"],
+        "proyecto-reserva-i.html": ["500 m²", "Moderna", "2017", "Obra finalizada"],
+        "proyecto-reserva-ii.html": ["384 m²", "Clásica", "2018", "Obra finalizada"],
+        "proyecto-reserva-iii.html": ["395 m²", "Clásica italiana", "2016", "Obra finalizada"],
+        "proyecto-reserva-iv.html": ["367 m²", "Moderna", "2018", "Obra finalizada"],
+        "proyecto-reserva-moderna-900.html": ["900 m²", "Moderna", "XXXXXX", "XXXXXX"],
+        "proyecto-san-eliseo.html": ["563 m²", "Clásica francesa", "XXXXXX", "XXXXXX"],
+        "proyecto-san-isidro-labrador.html": ["385 m²", "Clásica francesa", "XXXXXX", "XXXXXX"]
+    };
+    const currentProject = window.location.pathname.split("/").pop() || "";
+    const factsPanel = document.querySelector(".project-facts-panel .project-facts");
+    if (factsPanel && projectFacts[currentProject]) {
+        const labels = ["Superficie", "Estilo", "Año", "Estado"];
+        factsPanel.innerHTML = projectFacts[currentProject].map(function (value, index) {
+            return `<div class="project-fact"><span class="text-white fw-600 d-block">${labels[index]}</span><span>${value}</span></div>`;
+        }).join("");
+    }
+    if (currentProject === "proyecto-abril-club-de-campo.html") {
+        document.querySelector(".project-detail-hero h1")?.classList.add("abril-hero-title");
+    }
 
     document.querySelectorAll(".portfolio-listing .portfolio-box").forEach(function (card) {
         const destination = card.querySelector("a[href]");
@@ -166,10 +201,18 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
         const count = Number(gallery.dataset.count || 0);
         const title = gallery.dataset.title || "Proyecto ArqCons";
         if (folder === "Casa Reserva Moderna 900") {
-            const videoSection = document.createElement("section");
-            videoSection.className = "venture-video-section bg-dark-gray";
-            videoSection.innerHTML = '<div class="container"><div class="venture-video-heading"><span class="section-label text-base-color fw-600 text-uppercase">Video</span><h2>Recorré La Reserva Cardales.</h2></div><div class="venture-video-grid"><video controls preload="metadata"><source src="images/proyectos/Casa Reserva Moderna 900/IMG_6406.MOV" type="video/quicktime">Tu navegador no puede reproducir este video.</video></div></div>';
-            gallery.closest(".project-gallery-section").before(videoSection);
+            const cardalesVideo = document.querySelector("[data-cardales-video]");
+            const cardalesPlaylist = [
+                "images/proyectos/Casa Reserva Moderna 900/reserva1.mp4",
+                "images/proyectos/Casa Reserva Moderna 900/reserva2.mp4"
+            ];
+            let cardalesVideoIndex = 0;
+            if (cardalesVideo) cardalesVideo.addEventListener("ended", function () {
+                cardalesVideoIndex = (cardalesVideoIndex + 1) % cardalesPlaylist.length;
+                cardalesVideo.src = cardalesPlaylist[cardalesVideoIndex];
+                cardalesVideo.load();
+                cardalesVideo.play().catch(function () { /* The browser can require a user gesture. */ });
+            });
         }
         const files = (gallery.dataset.files || "").split("|").filter(Boolean);
         if (folder === "Casa Nordelta Castores") {

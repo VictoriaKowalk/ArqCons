@@ -187,6 +187,7 @@
     left: 0;
     padding-bottom: 0;
 }
+.abril-hero-title { white-space: nowrap; }
 .project-detail-pilot .project-story-pilot { padding-bottom: clamp(32px, 3vw, 46px); }
 .project-detail-pilot .project-story-layout {
     display: grid;
@@ -508,6 +509,8 @@ body.project-video-open { overflow: hidden; }
 @keyframes cuePulse { 0%, 100% { transform: scaleX(.45); opacity: .5; } 50% { transform: scaleX(1); opacity: 1; } }
 
 @media (max-width: 767px) {
+
+    .abril-hero-title { white-space: normal; }
     .portfolio-listing main + .home-footer-white {
         border-top: 0 !important;
         box-shadow: none !important;
