@@ -371,7 +371,12 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
     }
 
     const oldNav = document.querySelector("main > section:last-child");
-    if (oldNav && oldNav.querySelectorAll("a").length === 2) {
+    // Only convert the legacy previous/next bar. The contact CTA also has two
+    // links, so checking the link count alone would replace it with an empty nav.
+    const isLegacyProjectNav = oldNav &&
+        oldNav.querySelectorAll("a").length === 2 &&
+        /Proyecto anterior|Proyecto siguiente/.test(oldNav.textContent);
+    if (isLegacyProjectNav) {
         const links = Array.from(oldNav.querySelectorAll("a"));
         const nav = document.createElement("nav");
         nav.className = "project-nav";
