@@ -53,24 +53,24 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
 
     const projectFacts = {
         "proyecto-abril-club-de-campo.html": ["485 m²", "Neoclásico francés", "2004", "Obra finalizada"],
-        "proyecto-ayres-del-pilar.html": ["XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX"],
-        "proyecto-ayres-plaza-moderna.html": ["315 m²", "Moderna", "XXXXXX", "XXXXXX"],
-        "proyecto-chateau-pilar-moderna.html": ["500 m²", "Moderna", "XXXXXX", "XXXXXX"],
-        "proyecto-estancias-del-pilar.html": ["415 m²", "Clásica italiana", "XXXXXX", "XXXXXX"],
-        "proyecto-greenville-francesa.html": ["300 m²", "Francés clásico", "XXXXXX", "XXXXXX"],
-        "proyecto-greenville-moderna-330.html": ["330 m²", "Moderna", "XXXXXX", "XXXXXX"],
-        "proyecto-greenville-moderna-350.html": ["350 m²", "Moderna", "XXXXXX", "XXXXXX"],
-        "proyecto-los-quinchos.html": ["300 m²", "Residencial", "XXXXXX", "XXXXXX"],
-        "proyecto-nordelta-castores.html": ["1.200 m²", "Palacio francés", "XXXXXX", "XXXXXX"],
+        "proyecto-ayres-del-pilar.html": ["572 m²", "Moderna", "2026", "Finalizado"],
+        "proyecto-ayres-plaza-moderna.html": ["315 m²", "Moderna", "2022", "Finalizado"],
+        "proyecto-chateau-pilar-moderna.html": ["500 m²", "Moderna", "2024", "Finalizado"],
+        "proyecto-estancias-del-pilar.html": ["415 m²", "Clásica italiana", "2015", "Finalizado"],
+        "proyecto-greenville-francesa.html": ["300 m²", "Francés clásico", "2022", "Finalizado"],
+        "proyecto-greenville-moderna-330.html": ["330 m²", "Moderna", "2022", "Finalizado"],
+        "proyecto-greenville-moderna-350.html": ["350 m²", "Moderna", "2022", "Finalizado"],
+        "proyecto-los-quinchos.html": ["300 m²", "Residencial", "2006", "Finalizado"],
+        "proyecto-nordelta-castores.html": ["1.200 m²", "Palacio francés", "2022", "Finalizado"],
         "proyecto-puertos-del-lago.html": ["700 m²", "Clásica francesa", "2024", "Obra finalizada"],
-        "proyecto-reserva-cardales-400.html": ["XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX"],
+        "proyecto-reserva-cardales-400.html": ["400 m²", "Moderno", "2026", "Finalizado"],
         "proyecto-reserva-i.html": ["500 m²", "Moderna", "2017", "Obra finalizada"],
         "proyecto-reserva-ii.html": ["384 m²", "Clásica", "2018", "Obra finalizada"],
         "proyecto-reserva-iii.html": ["395 m²", "Clásica italiana", "2016", "Obra finalizada"],
         "proyecto-reserva-iv.html": ["367 m²", "Moderna", "2018", "Obra finalizada"],
-        "proyecto-reserva-moderna-900.html": ["900 m²", "Moderna", "XXXXXX", "XXXXXX"],
-        "proyecto-san-eliseo.html": ["563 m²", "Clásica francesa", "XXXXXX", "XXXXXX"],
-        "proyecto-san-isidro-labrador.html": ["385 m²", "Clásica francesa", "XXXXXX", "XXXXXX"]
+        "proyecto-reserva-moderna-900.html": ["900 m²", "Moderna", "2026", "Finalizado"],
+        "proyecto-san-eliseo.html": ["563 m²", "Clásica francesa", "2016", "Finalizado"],
+        "proyecto-san-isidro-labrador.html": ["385 m²", "Clásica francesa", "2012", "Finalizado"]
     };
     const currentProject = window.location.pathname.split("/").pop() || "";
     const factsPanel = document.querySelector(".project-facts-panel .project-facts");
@@ -215,27 +215,6 @@ const footer = `<footer class="home-footer-white bg-nero-grey pb-0 pt-4 md-pt-6 
             });
         }
         const files = (gallery.dataset.files || "").split("|").filter(Boolean);
-        if (folder === "Casa Nordelta Castores") {
-            files.push(
-                "WhatsApp Image 2026-10-28 at 9.03.16 PM (1).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.16 PM (2).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.16 PM.jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.17 PM (1).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.17 PM (2).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.17 PM (3).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.17 PM (4).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.17 PM.jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.18 PM (1).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.18 PM (2).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.18 PM (3).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.18 PM (4).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.18 PM.jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.19 PM (1).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.19 PM (2).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.19 PM (3).jpeg",
-                "WhatsApp Image 2026-10-28 at 9.03.19 PM.jpeg"
-            );
-        }
         images = files.length
             ? files.map(function (file) {
                 if (folder === "Casa Reserva Moderna 900" && file === "7.webp") file = "7-sin-dedo.png";
